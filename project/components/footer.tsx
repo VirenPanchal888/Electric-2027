@@ -8,11 +8,12 @@ export function Footer() {
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-5 py-12 sm:grid-cols-2 md:px-8 lg:grid-cols-[1.4fr_1.4fr_1fr_auto]">
         <div>
           <Link href="/" className="flex items-center gap-3" aria-label="Omkar Electricals home">
-            <span className="flex size-12 shrink-0 items-center justify-center rounded-md bg-white p-1">
-              <Image src="/images/omkar-emblem.png" alt="" width={1254} height={1254} className="size-full object-contain" />
+            <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-md bg-white p-1">
+              <Image src="/images/omkar-stacked-logo.png" alt="" width={475} height={417} className="size-full object-contain" />
             </span>
-            <span className="wordmark-main">Omkar</span>
-            <span className="wordmark-accent">Electricals</span>
+            <span>
+              <span className="wordmark-main">Omkar</span> <span className="wordmark-accent">Electricals</span>
+            </span>
           </Link>
           <p className="mt-5 max-w-xs text-sm leading-6 text-slate-300">
             Reliable electrical services for residential, commercial, industrial, and government projects across Maharashtra since 2001.
