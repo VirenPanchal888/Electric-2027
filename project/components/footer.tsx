@@ -11,9 +11,7 @@ export function Footer() {
             <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-md bg-white p-1">
               <Image src="/images/omkar-stacked-logo.png" alt="" width={475} height={417} className="size-full object-contain" />
             </span>
-            <span>
-              <span className="wordmark-main">Omkar</span> <span className="wordmark-accent">Electricals</span>
-            </span>
+            <span className="wordmark-main">Omkar Electrical Co.</span>
           </Link>
           <p className="mt-5 max-w-xs text-sm leading-6 text-slate-300">
             Reliable electrical services for residential, commercial, industrial, and government projects across Maharashtra since 2001.

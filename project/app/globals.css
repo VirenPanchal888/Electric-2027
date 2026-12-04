@@ -294,6 +294,10 @@ main > section.max-w-7xl {
   font-weight: 600;
 }
 
+.corporate-footer a.flex.items-center > .wordmark-main {
+  letter-spacing: 0em !important;
+}
+
 .footer-link-list {
   display: flex;
   flex-direction: column;
