@@ -18,7 +18,7 @@ export function CertificationCard({ certification }: CertificationCardProps) {
           className="h-auto w-full rounded-sm object-contain"
         />
       </div>
-      <figcaption className="px-5 py-4 text-base font-semibold leading-snug text-[#171727]">{certification.title}</figcaption>
+      <figcaption className="px-5 py-4 text-center text-base font-semibold leading-snug text-[#171727]">{certification.title}</figcaption>
     </figure>
   )
 }
