@@ -1,16 +1,19 @@
-'use client'
-
+import Link from 'next/link'
+import { Check } from 'lucide-react'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
 import { FeatureCard } from '@/components/careers/feature-card'
 import { JobCard } from '@/components/careers/job-card'
 import { ChecklistCard } from '@/components/careers/checklist-card'
 import { TimelineStep } from '@/components/careers/timeline-step'
-import Link from 'next/link'
+
+export const metadata = {
+  title: 'Careers | Omkar Electricals',
+  description: 'Explore careers, apprenticeships and internships at Omkar Electricals, a government-licensed electrical contractor serving Maharashtra since 2001.',
+}
 
 const jobListings = [
   {
-    id: 'senior-electrician',
     title: 'Senior Electrician',
     department: 'Technical',
     location: 'Kolhapur, Maharashtra',
@@ -19,7 +22,6 @@ const jobListings = [
     description: 'Lead electrical installations and maintenance projects with expertise in residential and commercial systems.',
   },
   {
-    id: 'apprentice-electrician',
     title: 'Apprentice Electrician',
     department: 'Training',
     location: 'Multiple Locations',
@@ -114,87 +116,102 @@ const timelineSteps = [
   },
 ]
 
+const apprenticeshipPoints = [
+  'Comprehensive training curriculum',
+  'Hands-on project experience',
+  'Mentorship from senior electricians',
+  'Certification upon completion',
+  'Competitive stipend during training',
+]
+
+const employmentTypes = [
+  {
+    title: 'Permanent Positions',
+    description: 'Full-time roles with benefits and growth opportunities.',
+  },
+  {
+    title: 'Contract Positions',
+    description: 'Flexible work arrangements for project-based assignments.',
+  },
+  {
+    title: 'Internship Programs',
+    description: 'Gain experience and develop professional skills with mentorship.',
+  },
+]
+
 export default function CareersPage() {
   return (
     <>
       <Header />
-      <main className="min-h-screen bg-background">
-        {/* Hero Section */}
-        <section className="text-white py-16 md:py-24 px-4" style={{ backgroundColor: 'rgb(18, 79, 198)' }}>
-          <div className="max-w-7xl mx-auto text-center">
-            <h1 className="text-3xl md:text-4xl font-medium mb-6" style={{ fontFamily: '"Manrope", sans-serif' }}>Build Your Career With Us</h1>
-            <p className="text-base md:text-lg mb-8 max-w-3xl mx-auto font-inter" style={{ color: 'rgb(255, 255, 255)' }}>
+      <main>
+        <section
+          className="service-detail-hero"
+          style={{ backgroundImage: 'linear-gradient(90deg, rgb(18 19 35 / 78%), rgb(18 19 35 / 36%)), url("/contractor-working.jpeg")' }}
+        >
+          <div className="mx-auto flex min-h-[310px] max-w-7xl flex-col items-start justify-center px-5 py-14 text-white md:px-10">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.16em] text-white/80">Careers · Omkar Electricals</p>
+            <h1 className="max-w-4xl text-3xl font-medium leading-tight md:text-[44px]">Build Your Career With Us</h1>
+            <p className="mt-4 max-w-3xl text-base leading-7 text-white/90 md:text-lg">
               Join Omkar Electricals Co. and become part of a team that&apos;s revolutionizing the electrical industry with innovation, safety, and excellence.
             </p>
-            <a
-              href="#positions"
-              className="inline-block px-8 py-3 rounded font-medium transition font-inter"
-              style={{ backgroundColor: 'rgb(255, 255, 255)', color: 'rgb(18, 79, 198)' }}
-            >
+            <Link href="#positions" className="corporate-button corporate-button-green mt-6 inline-flex !text-base !font-normal !normal-case">
               Explore Positions
-            </a>
+            </Link>
           </div>
         </section>
 
-        {/* Why Join Us Section */}
-        <section className="py-12 md:py-16 px-4 bg-white">
-          <div className="max-w-7xl mx-auto">
-            <h2 className="text-2xl md:text-3xl font-medium text-center mb-12 font-geist">Why Join Omkar Electricals?</h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <section className="bg-white px-5 py-12 md:px-10 md:py-16">
+          <div className="mx-auto max-w-7xl">
+            <h2 className="section-title-green text-2xl !font-semibold md:text-3xl">Why Join Omkar Electricals?</h2>
+            <div className="mt-10 grid gap-5 md:grid-cols-3">
               <FeatureCard
                 iconUrl="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-removebg-preview%20%2817%29-33ymOF5D95zDS0nmEGZr6DaecoBSJw.png"
                 title="Growth Opportunities"
                 description="Advance your career with continuous learning and development programs tailored to your goals."
-                accent="blue"
               />
               <FeatureCard
                 iconUrl="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-removebg-preview%20%2818%29-1eyxgQ34kZz6R9d32U3zL2xWbW1dee.png"
                 title="Team Culture"
                 description="Work with experienced professionals in a supportive and inclusive environment."
-                accent="orange"
               />
               <FeatureCard
                 iconUrl="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/bee432169c33d337aed781e831396087-removebg-preview-IvbP4sdF6jHbXLEQ7jL9edVFu4cTgX.png"
                 title="Excellence"
                 description="Be part of a company committed to quality, innovation, and customer satisfaction."
-                accent="yellow"
               />
             </div>
           </div>
         </section>
 
-        {/* For Every Type of Professional Section */}
-        <section className="py-12 md:py-16 px-4 bg-gray-50">
-          <div className="max-w-7xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-medium text-center mb-12 font-geist">Opportunities For Everyone</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 font-geist">
-              {applicantCategories.map((category, index) => (
-                <div key={index} className="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
-                  <h3 className="text-lg font-semibold text-foreground mb-2 font-inter">{category.title}</h3>
-                  <p className="text-gray-600 text-sm font-inter">{category.description}</p>
-                </div>
+        <section className="bg-[#f8f8f8] px-5 py-12 md:px-10 md:py-16">
+          <div className="mx-auto max-w-7xl">
+            <h2 className="section-title-green text-2xl !font-semibold md:text-3xl">Opportunities For Everyone</h2>
+            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {applicantCategories.map((category) => (
+                <article key={category.title} className="corporate-card p-6">
+                  <h3 className="section-title-green text-lg !font-semibold leading-6">{category.title}</h3>
+                  <p className="mt-3 text-base leading-6 text-slate-600">{category.description}</p>
+                </article>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Open Positions Section */}
-        <section id="positions" className="py-12 md:py-16 px-4 bg-white">
-          <div className="max-w-7xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-medium text-center mb-12 font-geist">Open Positions</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <section id="positions" className="scroll-mt-6 bg-white px-5 py-12 md:px-10 md:py-16">
+          <div className="mx-auto max-w-7xl">
+            <h2 className="section-title-green text-2xl !font-semibold md:text-3xl">Open Positions</h2>
+            <div className="mt-10 grid gap-6 md:grid-cols-2">
               {jobListings.map((job) => (
-                <JobCard key={job.id} {...job} />
+                <JobCard key={job.title} {...job} />
               ))}
             </div>
           </div>
         </section>
 
-        {/* Benefits Section */}
-        <section className="py-12 md:py-16 px-4 bg-gray-50">
-          <div className="max-w-7xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-medium text-center mb-12 font-geist">What We Offer</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 font-geist">
+        <section className="bg-[#f8f8f8] px-5 py-12 md:px-10 md:py-16">
+          <div className="mx-auto max-w-7xl">
+            <h2 className="section-title-green text-2xl !font-semibold md:text-3xl">What We Offer</h2>
+            <div className="mt-10 grid gap-5 md:grid-cols-2">
               <ChecklistCard title="Professional Benefits" items={benefitCategories.professional} />
               <ChecklistCard title="Work-Life Balance" items={benefitCategories.workLife} />
               <ChecklistCard title="Growth & Development" items={benefitCategories.growth} />
@@ -203,11 +220,10 @@ export default function CareersPage() {
           </div>
         </section>
 
-        {/* Application Timeline Section */}
-        <section className="py-12 md:py-16 px-4" style={{ backgroundColor: '#d9dbdd' }}>
-          <div className="max-w-7xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-medium text-center mb-12 font-geist">Application Process</h2>
-            <div className="max-w-3xl mx-auto">
+        <section className="bg-white px-5 py-12 md:px-10 md:py-16">
+          <div className="mx-auto max-w-7xl">
+            <h2 className="section-title-green text-2xl !font-semibold md:text-3xl">Application Process</h2>
+            <div className="mt-10 max-w-3xl">
               {timelineSteps.map((step, index) => (
                 <TimelineStep
                   key={step.number}
@@ -221,101 +237,70 @@ export default function CareersPage() {
           </div>
         </section>
 
-        {/* Apprenticeship Section */}
-        <section className="py-12 md:py-16 px-4" style={{ backgroundColor: '#f9e75c', borderColor: '#d7cb40' }}>
-          <div className="max-w-7xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-              <div>
-                <img
-                  src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-removebg-preview%20%2839%29-QTG6rGrBroLRHygpGgwuRSC4uNiVud.png"
-                  alt="Apprenticeship Program"
-                  className="w-[600px] h-auto"
-                  style={{ objectFit: 'contain', borderRadius: '0px' }}
-                />
-              </div>
-              <div className="space-y-4 font-geist" style={{ fontFamily: '"Geist", sans-serif' }}>
-                <h2 className="text-2xl md:text-3xl font-medium mb-6" style={{ fontFamily: '"Geist", sans-serif' }}>Apprenticeship Program</h2>
-                <p className="mb-6" style={{ fontSize: '17px', color: '#005ee1', textAlign: 'justify', fontFamily: '"Geist", sans-serif' }}>
-                  Our structured apprenticeship program is designed to teach you the electrical trade from the ground up. Learn from industry experts while earning and gaining practical experience along with professional experience letter with Govt. stamp.
-                </p>
-                <ul className="space-y-3 mb-8">
-                  <li className="flex items-center gap-3 text-gray-700 font-inter">
-                    <span className="text-blue-500 font-bold">✓</span> Comprehensive training curriculum
+        <section className="bg-[#f8f8f8] px-5 py-12 md:px-10 md:py-16">
+          <div className="mx-auto grid max-w-7xl items-center gap-10 md:grid-cols-2 md:gap-14">
+            <img
+              src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-removebg-preview%20%2839%29-QTG6rGrBroLRHygpGgwuRSC4uNiVud.png"
+              alt="Apprenticeship Program"
+              className="h-auto w-full max-w-lg justify-self-center object-contain"
+            />
+            <div>
+              <h2 className="section-title-green text-2xl !font-semibold md:text-3xl">Apprenticeship Program</h2>
+              <p className="mt-5 text-base leading-7 text-slate-600">
+                Our structured apprenticeship program is designed to teach you the electrical trade from the ground up. Learn from industry experts while earning and gaining practical experience along with professional experience letter with Govt. stamp.
+              </p>
+              <ul className="mt-6 space-y-3">
+                {apprenticeshipPoints.map((point) => (
+                  <li key={point} className="flex items-start gap-3 text-base leading-6 text-slate-700">
+                    <Check className="mt-0.5 size-4 shrink-0 text-[#76aa3d]" aria-hidden="true" />
+                    <span>{point}</span>
                   </li>
-                  <li className="flex items-center gap-3 text-gray-700 font-inter">
-                    <span className="text-blue-500 font-bold">✓</span> Hands-on project experience
-                  </li>
-                  <li className="flex items-center gap-3 text-gray-700 font-inter">
-                    <span className="text-blue-500 font-bold">✓</span> Mentorship from senior electricians
-                  </li>
-                  <li className="flex items-center gap-3 text-gray-700 font-inter">
-                    <span className="text-blue-500 font-bold">✓</span> Certification upon completion
-                  </li>
-                  <li className="flex items-center gap-3 text-gray-700 font-inter">
-                    <span className="text-blue-500 font-bold">✓</span> Competitive stipend during training
-                  </li>
-                </ul>
-                <Link
-                  href="#positions"
-                  className="inline-block px-8 py-3 rounded font-medium transition font-inter"
-                  style={{ backgroundColor: 'rgb(18, 79, 198)', color: 'white' }}
-                >
-                  Apply for Apprenticeship
-                </Link>
-              </div>
+                ))}
+              </ul>
+              <Link href="#positions" className="corporate-button corporate-button-green mt-8 inline-flex !text-base !font-medium !normal-case">
+                Apply for Apprenticeship
+              </Link>
             </div>
           </div>
         </section>
 
-        {/* Employment Opportunities Section */}
-        <section className="py-12 md:py-16 px-4 bg-gray-50">
-          <div className="max-w-7xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-              <div className="order-2 md:order-1">
-                <h2 className="text-2xl md:text-3xl font-medium mb-6 font-geist">Employment Opportunities</h2>
-                <p className="text-lg text-gray-600 mb-6 font-geist">
-                  Whether you&apos;re looking for permanent or temporary positions, we have opportunities across various departments and skill levels. Our team is committed to finding the right fit for your career goals.
-                </p>
-                <div className="space-y-4 font-geist">
-                  <div className="bg-white p-6 rounded-lg border border-gray-200">
-                    <h3 className="font-semibold text-foreground mb-2 font-geist">Permanent Positions</h3>
-                    <p className="text-gray-600 text-sm font-inter">Full-time roles with benefits and growth opportunities.</p>
-                  </div>
-                  <div className="bg-white p-6 rounded-lg border border-gray-200">
-                    <h3 className="font-semibold text-foreground mb-2 font-geist">Contract Positions</h3>
-                    <p className="text-gray-600 text-sm font-inter">Flexible work arrangements for project-based assignments.</p>
-                  </div>
-                  <div className="bg-white p-6 rounded-lg border border-gray-200">
-                    <h3 className="font-semibold text-foreground mb-2 font-geist">Internship Programs</h3>
-                    <p className="text-gray-600 text-sm font-inter">Gain experience and develop professional skills with mentorship.</p>
-                  </div>
-                </div>
+        <section className="bg-white px-5 py-12 md:px-10 md:py-16">
+          <div className="mx-auto grid max-w-7xl items-center gap-10 md:grid-cols-2 md:gap-14">
+            <div className="order-2 md:order-1">
+              <h2 className="section-title-green text-2xl !font-semibold md:text-3xl">Employment Opportunities</h2>
+              <p className="mt-5 text-base leading-7 text-slate-600">
+                Whether you&apos;re looking for permanent or temporary positions, we have opportunities across various departments and skill levels. Our team is committed to finding the right fit for your career goals.
+              </p>
+              <div className="mt-8 space-y-4">
+                {employmentTypes.map((type) => (
+                  <article key={type.title} className="corporate-card p-6">
+                    <h3 className="section-title-green text-lg !font-semibold leading-6">{type.title}</h3>
+                    <p className="mt-2 text-base leading-6 text-slate-600">{type.description}</p>
+                  </article>
+                ))}
               </div>
-              <div className="order-1 md:order-2">
-                <img
-                  src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-removebg-preview%20%2838%29-yQBbysAdtr0Q5Abej3gkKNZRpTBIEE.png"
-                  alt="Employment Opportunities"
-                  className="w-full h-auto rounded-lg"
-                />
-              </div>
+            </div>
+            <div className="order-1 md:order-2">
+              <img
+                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-removebg-preview%20%2838%29-yQBbysAdtr0Q5Abej3gkKNZRpTBIEE.png"
+                alt="Illustration of employment opportunities"
+                className="h-auto w-full object-contain"
+              />
             </div>
           </div>
         </section>
 
-        {/* Final CTA Section */}
-        <section className="text-white py-12 md:py-16 px-4" style={{ backgroundColor: 'rgb(18, 79, 198)' }}>
-          <div className="max-w-7xl mx-auto text-center">
-            <h2 className="text-3xl md:text-4xl font-medium mb-6" style={{ fontFamily: '"Manrope", sans-serif' }}>Ready to Start Your Journey?</h2>
-            <p className="text-lg mb-8 max-w-2xl mx-auto font-inter">
-              Submit your application today and join a team of dedicated professionals building the future of electrical solutions.
-            </p>
-            <a
-              href="#positions"
-              className="inline-block px-8 py-3 rounded font-medium transition font-inter"
-              style={{ backgroundColor: 'white', color: 'rgb(18, 79, 198)' }}
-            >
+        <section className="bg-[#333741] px-5 py-14 text-white md:px-10 md:py-16">
+          <div className="mx-auto flex max-w-7xl flex-col gap-6 md:flex-row md:items-center md:justify-between">
+            <div>
+              <h2 className="text-3xl font-bold md:text-4xl">Ready to Start Your Journey?</h2>
+              <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-200 md:text-base">
+                Submit your application today and join a team of dedicated professionals building the future of electrical solutions.
+              </p>
+            </div>
+            <Link href="#positions" className="corporate-button corporate-button-green w-fit !text-base !font-medium !normal-case">
               Browse Open Positions
-            </a>
+            </Link>
           </div>
         </section>
       </main>

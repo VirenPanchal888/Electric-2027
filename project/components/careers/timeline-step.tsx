@@ -1,5 +1,3 @@
-'use client'
-
 interface TimelineStepProps {
   number: number
   title: string
@@ -9,16 +7,16 @@ interface TimelineStepProps {
 
 export function TimelineStep({ number, title, description, isLast = false }: TimelineStepProps) {
   return (
-    <div className="flex gap-6">
+    <div className="flex gap-5">
       <div className="flex flex-col items-center">
-        <div className="w-12 h-12 rounded-full bg-blue-500 text-white flex items-center justify-center font-normal font-geist text-lg">
+        <span className="flex size-12 shrink-0 items-center justify-center rounded-full border border-[#8bc34a] text-base font-bold text-[#78a93f]">
           {number}
-        </div>
-        {!isLast && <div className="w-1 h-16 bg-gray-300 mt-2"></div>}
+        </span>
+        {!isLast && <span className="mt-2 h-16 w-px bg-[#8bc34a]/50" aria-hidden="true" />}
       </div>
-      <div className="pb-8">
-        <h3 className="text-lg font-semibold text-foreground mb-2 font-geist">{title}</h3>
-        <p className="text-gray-600 font-inter">{description}</p>
+      <div className={isLast ? '' : 'pb-10'}>
+        <h3 className="section-title-green text-lg !font-semibold leading-7">{title}</h3>
+        <p className="mt-2 text-base leading-6 text-slate-600">{description}</p>
       </div>
     </div>
   )

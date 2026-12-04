@@ -1,22 +1,22 @@
-'use client'
+import { Check } from 'lucide-react'
 
 interface ChecklistCardProps {
-  items: string[]
   title: string
+  items: string[]
 }
 
-export function ChecklistCard({ items, title }: ChecklistCardProps) {
+export function ChecklistCard({ title, items }: ChecklistCardProps) {
   return (
-    <div className="bg-white rounded-lg p-8 shadow-md">
-      <h3 className="text-xl font-semibold text-foreground mb-6 font-geist">{title}</h3>
-      <ul className="space-y-3">
-        {items.map((item, index) => (
-          <li key={index} className="flex items-start gap-3 text-gray-700 font-inter">
-            <span className="text-blue-500 font-bold mt-0.5">✓</span>
+    <article className="corporate-card p-7">
+      <h3 className="section-title-green text-xl !font-semibold">{title}</h3>
+      <ul className="mt-6 space-y-3">
+        {items.map((item) => (
+          <li key={item} className="flex items-start gap-3 text-base leading-6 text-slate-700">
+            <Check className="mt-0.5 size-4 shrink-0 text-[#76aa3d]" aria-hidden="true" />
             <span>{item}</span>
           </li>
         ))}
       </ul>
-    </div>
+    </article>
   )
 }

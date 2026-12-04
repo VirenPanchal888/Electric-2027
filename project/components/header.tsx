@@ -1,8 +1,10 @@
 'use client'
 
+import Image from 'next/image'
 import Link from 'next/link'
-import { Menu, X } from 'lucide-react'
+import { ChevronDown, Menu, X } from 'lucide-react'
 import { useState } from 'react'
+import { NavDropdown, type NavDropdownItem } from '@/components/nav-dropdown'
 import { servicesData } from '@/lib/services-data'
 
 const navLinks = [
@@ -11,57 +13,51 @@ const navLinks = [
   { href: '/services', label: 'Services' },
   { href: '/area-of-work', label: 'Area of Work' },
   { href: '/careers', label: 'Careers' },
+  { href: '/privacy-policy', label: 'Privacy Policy' },
 ]
+
+const aboutItems: NavDropdownItem[] = [
+  { href: '/about', label: 'About Us' },
+  { href: '/team', label: 'Our Team' },
+]
+
+const serviceItems: NavDropdownItem[] = [
+  { href: '/services', label: 'All services', emphasis: true },
+  ...servicesData.map((service) => ({ href: `/services/${service.slug}`, label: service.title })),
+]
+
+const dropdownItemsByHref: Partial<Record<string, NavDropdownItem[]>> = {
+  '/about': aboutItems,
+  '/services': serviceItems,
+}
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false)
-  const [isServicesOpen, setIsServicesOpen] = useState(false)
+  const [isMobileAboutOpen, setIsMobileAboutOpen] = useState(false)
 
   return (
     <header className="corporate-header relative z-30">
       <nav className="mx-auto flex min-h-[78px] max-w-7xl items-center justify-between gap-6 px-5 py-3 md:px-8" aria-label="Main navigation">
-        <Link href="/" className="relative z-10 flex shrink-0 items-baseline gap-2" aria-label="Omkar Electricals home">
-          <span className="wordmark-main">Omkar</span>
-          <span className="wordmark-accent">Electricals</span>
+        <Link href="/" className="relative z-10 flex shrink-0 items-center" aria-label="Omkar Electricals home">
+          <span className="flex rounded-md bg-white px-2 py-1">
+            <Image src="/images/omkar-wordmark.png" alt="" width={1755} height={896} priority className="h-11 w-auto" />
+          </span>
         </Link>
 
         <div className="hidden items-center gap-8 text-lg lg:flex">
-          {navLinks.map((link) => link.label === 'Services' ? (
-            <div
-              key={link.href}
-              className="relative"
-              onMouseEnter={() => setIsServicesOpen(true)}
-              onMouseLeave={() => setIsServicesOpen(false)}
-              onFocusCapture={() => setIsServicesOpen(true)}
-              onBlurCapture={(event) => {
-                if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-                  setIsServicesOpen(false)
-                }
-              }}
-            >
-              <Link
-                href={link.href}
-                className="corporate-nav-link !text-base"
-                aria-label="Services and individual service pages"
-                aria-haspopup="true"
-                aria-expanded={isServicesOpen}
-              >
+          {navLinks.map((link) => {
+            const dropdownItems = dropdownItemsByHref[link.href]
+
+            if (dropdownItems) {
+              return <NavDropdown key={link.href} href={link.href} label={link.label} items={dropdownItems} menuLabel={`${link.label} menu`} />
+            }
+
+            return (
+              <Link key={link.href} href={link.href} className="corporate-nav-link !text-base">
                 {link.label}
               </Link>
-              <div className={`absolute left-0 top-full z-50 ${isServicesOpen ? 'flex' : 'hidden'} max-h-[min(70vh,34rem)] w-72 flex-col overflow-y-auto rounded-md border border-slate-200 bg-white p-2 shadow-xl`} aria-label="Individual services">
-                <Link href={link.href} className="block rounded px-3 py-2.5 text-sm font-semibold leading-snug text-slate-800 hover:bg-lime-50 hover:text-lime-800 focus-visible:bg-lime-50 focus-visible:outline-none">All services</Link>
-                {servicesData.map((service) => (
-                  <Link key={service.id} href={`/services/${service.slug}`} className="block rounded px-3 py-2.5 text-sm leading-snug text-slate-800 hover:bg-lime-50 hover:text-lime-800 focus-visible:bg-lime-50 focus-visible:outline-none">
-                    {service.title}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          ) : (
-            <Link key={link.href} href={link.href} className="corporate-nav-link !text-base">
-              {link.label}
-            </Link>
-          ))}
+            )
+          })}
           <Link href="/contact" className="corporate-button corporate-button-green !px-[10px] !py-3 !text-base !font-normal !normal-case">
             Contact us
           </Link>
@@ -81,24 +77,68 @@ export function Header() {
       {isOpen && (
         <div className="absolute inset-x-0 top-full z-40 border-t border-white/10 bg-[#171727] px-5 py-5 shadow-xl lg:hidden">
           <div className="mx-auto flex max-w-7xl flex-col items-stretch gap-1">
-            {navLinks.map((link) => link.label === 'Services' ? (
-              <div key={link.href}>
-                <Link href={link.href} className="mobile-nav-link" onClick={() => setIsOpen(false)}>
-                  Services
-                </Link>
-                <div className="ml-2 flex flex-col gap-0.5 border-l border-lime-500/50 py-1 pl-3">
-                  {servicesData.map((service) => (
-                    <Link key={service.id} href={`/services/${service.slug}`} className="py-2 text-sm text-slate-200 hover:text-lime-400 focus-visible:text-lime-400" onClick={() => setIsOpen(false)}>
-                      {service.title}
+            {navLinks.map((link) => {
+              if (link.href === '/about') {
+                return (
+                  <div key={link.href}>
+                    <button
+                      type="button"
+                      className="mobile-nav-link flex w-full items-center justify-between text-left"
+                      aria-expanded={isMobileAboutOpen}
+                      aria-controls="mobile-about-menu"
+                      onClick={() => setIsMobileAboutOpen((open) => !open)}
+                    >
+                      {link.label}
+                      <ChevronDown
+                        size={18}
+                        aria-hidden="true"
+                        className={`transition-transform duration-200 motion-reduce:transition-none ${isMobileAboutOpen ? 'rotate-180' : ''}`}
+                      />
+                    </button>
+                    <div
+                      id="mobile-about-menu"
+                      inert={!isMobileAboutOpen}
+                      className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none ${
+                        isMobileAboutOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                      }`}
+                    >
+                      <div className="min-h-0 overflow-hidden">
+                        <div className="ml-2 flex flex-col gap-0.5 border-l border-lime-500/50 py-1 pl-3">
+                          {aboutItems.map((item) => (
+                            <Link key={item.href} href={item.href} className="py-2 text-sm text-slate-200 hover:text-lime-400 focus-visible:text-lime-400" onClick={() => setIsOpen(false)}>
+                              {item.label}
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )
+              }
+
+              if (link.label === 'Services') {
+                return (
+                  <div key={link.href}>
+                    <Link href={link.href} className="mobile-nav-link" onClick={() => setIsOpen(false)}>
+                      Services
                     </Link>
-                  ))}
-                </div>
-              </div>
-            ) : (
-              <Link key={link.href} href={link.href} className="mobile-nav-link" onClick={() => setIsOpen(false)}>
-                {link.label}
-              </Link>
-            ))}
+                    <div className="ml-2 flex flex-col gap-0.5 border-l border-lime-500/50 py-1 pl-3">
+                      {servicesData.map((service) => (
+                        <Link key={service.id} href={`/services/${service.slug}`} className="py-2 text-sm text-slate-200 hover:text-lime-400 focus-visible:text-lime-400" onClick={() => setIsOpen(false)}>
+                          {service.title}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )
+              }
+
+              return (
+                <Link key={link.href} href={link.href} className="mobile-nav-link" onClick={() => setIsOpen(false)}>
+                  {link.label}
+                </Link>
+              )
+            })}
             <Link href="/contact" className="corporate-button corporate-button-green mt-3 text-center" onClick={() => setIsOpen(false)}>
               Contact us today
             </Link>

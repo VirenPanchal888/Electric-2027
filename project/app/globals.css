@@ -235,9 +235,17 @@ body {
   padding: 0.9rem 1.35rem;
   font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
   text-transform: uppercase;
   transition: background-color 180ms ease, transform 180ms ease;
+}
+
+button,
+[role='button'],
+[data-slot='button'],
+.corporate-button,
+.service-green-button,
+.service-dark-button {
+  letter-spacing: 0em;
 }
 
 .corporate-button:hover {
@@ -283,7 +291,11 @@ main > section.max-w-7xl {
 .footer-heading {
   color: white;
   font-size: 0.95rem;
-  font-weight: 700;
+  font-weight: 600;
+}
+
+.corporate-footer a.flex.items-center > .wordmark-main {
+  letter-spacing: 0em !important;
 }
 
 .footer-link-list {
