@@ -19,6 +19,7 @@ const navLinks = [
 const aboutItems: NavDropdownItem[] = [
   { href: '/about', label: 'About Us' },
   { href: '/team', label: 'Our Team' },
+  { href: '/certifications', label: 'Certifications' },
 ]
 
 const serviceItems: NavDropdownItem[] = [
