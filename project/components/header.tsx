@@ -12,6 +12,7 @@ const navLinks = [
   { href: '/services', label: 'Services' },
   { href: '/area-of-work', label: 'Area of Work' },
   { href: '/careers', label: 'Careers' },
+  { href: '/privacy-policy', label: 'Privacy Policy' },
 ]
 
 const aboutItems: NavDropdownItem[] = [

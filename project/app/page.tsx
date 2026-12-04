@@ -106,7 +106,7 @@ export default function Home() {
               alt="Electrical work collage forming the words We Care, featuring technicians, electrical panels, a transformer, and data cabling."
               className="h-auto w-full rounded-md object-contain"
             />
-            <p className="mx-auto mt-8 mr-[160px] max-w-4xl text-center text-base leading-[1.5] text-[lab(35.5623_-1.74978_-15.4316)] md:mt-10">
+            <p className="mx-auto mt-8 max-w-7xl text-justify text-base leading-[1.5] text-[lab(35.5623_-1.74978_-15.4316)] [text-align-last:center] md:mt-10">
               We care about keeping your homes and businesses safe with reliable electrical solutions across Kolhapur, Maharashtra. From routine electrical services to complex commercial projects, we prioritize safety, quality, and dependable service. Your trust and satisfaction are always our priority.
             </p>
           </div>
