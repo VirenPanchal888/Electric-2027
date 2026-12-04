@@ -1,9 +1,10 @@
 import Link from 'next/link'
+import { servicesData } from '@/lib/services-data'
 
 export function Footer() {
   return (
     <footer className="corporate-footer">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-5 py-12 sm:grid-cols-2 md:px-8 lg:grid-cols-[1.4fr_1fr_1fr_1fr_auto]">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-5 py-12 sm:grid-cols-2 md:px-8 lg:grid-cols-[1.4fr_1.4fr_1fr_auto]">
         <div>
           <Link href="/" className="footer-brand !font-medium">Omkar Electricals</Link>
           <p className="mt-5 max-w-xs text-sm leading-6 text-slate-300">
@@ -14,9 +15,9 @@ export function Footer() {
         <div>
           <h2 className="footer-heading">Services</h2>
           <ul className="footer-link-list">
-            <li><Link href="/services/residential-wiring">Residential</Link></li>
-            <li><Link href="/services/commercial-installation">Commercial</Link></li>
-            <li><Link href="/services/industrial-electrical-work">Industrial</Link></li>
+            {servicesData.map((service) => (
+              <li key={service.id}><Link href={`/services/${service.slug}`}>{service.title}</Link></li>
+            ))}
             <li><Link href="/area-of-work">Area of work</Link></li>
           </ul>
         </div>
@@ -27,15 +28,6 @@ export function Footer() {
             <li><Link href="/about">About us</Link></li>
             <li><Link href="/team">Our team</Link></li>
             <li><Link href="/careers">Careers</Link></li>
-          </ul>
-        </div>
-
-        <div>
-          <h2 className="footer-heading">Helpful links</h2>
-          <ul className="footer-link-list">
-            <li><Link href="/area-of-work">Project areas</Link></li>
-            <li><Link href="/services">All services</Link></li>
-            <li><Link href="/contact">Request a quote</Link></li>
           </ul>
         </div>
 
