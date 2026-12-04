@@ -45,7 +45,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="bg-white px-5 pb-16 md:px-10 md:pb-24">
+        <section className="bg-white px-5 pt-[70px] pb-16 md:px-10 md:pb-[100px]">
           <div className="mx-auto max-w-7xl">
             <h2 className="section-title-green text-2xl !font-semibold md:!text-4xl">A trusted local electrical team</h2>
             <p className="mt-5 max-w-5xl text-justify text-[15px] leading-[1.5] text-slate-600 md:text-base">
@@ -55,7 +55,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="bg-[#f4f1ec] px-5 py-10 md:px-8 md:py-16">
+        <section className="bg-white px-5 py-10 md:px-8 md:py-16">
           <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 md:grid-cols-3">
             {services.map((service) => (
               <article key={service.title} className="overflow-hidden rounded-xl bg-white shadow-sm">
@@ -90,8 +90,8 @@ export default function Home() {
               ].map((item) => (
                 <div key={item.icon} className="flex flex-col items-center gap-3">
                   <span className="flex size-14 items-center justify-center rounded-full border-2 border-[#8bc34a] text-lg font-bold text-[#7eae41]">{item.icon}</span>
-                  <h3 className="font-bold text-slate-800">{item.title}</h3>
-                  <p className="max-w-xs text-sm leading-6 text-slate-500">{item.text}</p>
+                  <h3 className="text-lg font-bold text-slate-800">{item.title}</h3>
+                  <p className="max-w-xs text-base leading-6 text-slate-500">{item.text}</p>
                 </div>
               ))}
             </div>
@@ -106,7 +106,7 @@ export default function Home() {
               alt="Electrical work collage forming the words We Care, featuring technicians, electrical panels, a transformer, and data cabling."
               className="h-auto w-full rounded-md object-contain"
             />
-            <p className="mx-auto mt-8 max-w-4xl text-center text-base leading-[1.5] text-slate-700 md:mt-10">
+            <p className="mx-auto mt-8 mr-[160px] max-w-4xl text-center text-base leading-[1.5] text-[lab(35.5623_-1.74978_-15.4316)] md:mt-10">
               We care about keeping your homes and businesses safe with reliable electrical solutions across Kolhapur, Maharashtra. From routine electrical services to complex commercial projects, we prioritize safety, quality, and dependable service. Your trust and satisfaction are always our priority.
             </p>
           </div>
