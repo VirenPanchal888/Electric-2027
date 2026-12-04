@@ -154,7 +154,7 @@ export default function CareersPage() {
             <p className="mt-4 max-w-3xl text-base leading-7 text-white/90 md:text-lg">
               Join Omkar Electricals Co. and become part of a team that&apos;s revolutionizing the electrical industry with innovation, safety, and excellence.
             </p>
-            <Link href="#positions" className="corporate-button corporate-button-green mt-6 inline-flex !text-base !font-medium !normal-case">
+            <Link href="#positions" className="corporate-button corporate-button-green mt-6 inline-flex !text-base !font-normal !normal-case">
               Explore Positions
             </Link>
           </div>
@@ -190,7 +190,7 @@ export default function CareersPage() {
               {applicantCategories.map((category) => (
                 <article key={category.title} className="corporate-card p-6">
                   <h3 className="section-title-green text-lg !font-semibold leading-6">{category.title}</h3>
-                  <p className="mt-3 text-sm leading-6 text-slate-600">{category.description}</p>
+                  <p className="mt-3 text-base leading-6 text-slate-600">{category.description}</p>
                 </article>
               ))}
             </div>
@@ -251,7 +251,7 @@ export default function CareersPage() {
               </p>
               <ul className="mt-6 space-y-3">
                 {apprenticeshipPoints.map((point) => (
-                  <li key={point} className="flex items-start gap-3 text-sm leading-6 text-slate-700">
+                  <li key={point} className="flex items-start gap-3 text-base leading-6 text-slate-700">
                     <Check className="mt-0.5 size-4 shrink-0 text-[#76aa3d]" aria-hidden="true" />
                     <span>{point}</span>
                   </li>
@@ -275,7 +275,7 @@ export default function CareersPage() {
                 {employmentTypes.map((type) => (
                   <article key={type.title} className="corporate-card p-6">
                     <h3 className="section-title-green text-lg !font-semibold leading-6">{type.title}</h3>
-                    <p className="mt-2 text-sm leading-6 text-slate-600">{type.description}</p>
+                    <p className="mt-2 text-base leading-6 text-slate-600">{type.description}</p>
                   </article>
                 ))}
               </div>

@@ -16,7 +16,7 @@ export function TimelineStep({ number, title, description, isLast = false }: Tim
       </div>
       <div className={isLast ? '' : 'pb-10'}>
         <h3 className="section-title-green text-lg !font-semibold leading-7">{title}</h3>
-        <p className="mt-2 text-sm leading-6 text-slate-600">{description}</p>
+        <p className="mt-2 text-base leading-6 text-slate-600">{description}</p>
       </div>
     </div>
   )

@@ -26,9 +26,9 @@ export function JobCard({ title, department, location, experience, type, descrip
         <span className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold ${typeBadgeStyles[type]}`}>{type}</span>
       </div>
 
-      <p className="mt-4 line-clamp-2 text-sm leading-6 text-slate-600">{description}</p>
+      <p className="mt-4 line-clamp-2 text-base leading-6 text-slate-600">{description}</p>
 
-      <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-600">
+      <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-base text-slate-600">
         <div>
           <span className="font-semibold text-slate-900">Location:</span> {location}
         </div>
