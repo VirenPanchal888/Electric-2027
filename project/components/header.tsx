@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import Link from 'next/link'
 import { ChevronDown, Menu, X } from 'lucide-react'
 import { useState } from 'react'
@@ -37,9 +38,10 @@ export function Header() {
   return (
     <header className="corporate-header relative z-30">
       <nav className="mx-auto flex min-h-[78px] max-w-7xl items-center justify-between gap-6 px-5 py-3 md:px-8" aria-label="Main navigation">
-        <Link href="/" className="relative z-10 flex shrink-0 items-baseline gap-2" aria-label="Omkar Electricals home">
-          <span className="wordmark-main">Omkar</span>
-          <span className="wordmark-accent">Electricals</span>
+        <Link href="/" className="relative z-10 flex shrink-0 items-center" aria-label="Omkar Electricals home">
+          <span className="flex rounded-md bg-white px-2 py-1">
+            <Image src="/images/omkar-wordmark.png" alt="" width={1755} height={896} priority className="h-11 w-auto" />
+          </span>
         </Link>
 
         <div className="hidden items-center gap-8 text-lg lg:flex">
