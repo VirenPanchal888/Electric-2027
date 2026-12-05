@@ -64,7 +64,7 @@ export default function About() {
         <section className="bg-white px-5 py-12 md:px-10 md:py-16">
           <div className="mx-auto max-w-7xl">
             <h2 className="section-title-green text-2xl !font-semibold md:text-3xl">A trusted electrical partner since 2001</h2>
-            <p className="mt-5 max-w-6xl text-justify text-sm leading-[1.5] text-slate-600 md:text-base">
+            <p className="mt-5 max-w-6xl text-justify text-base leading-[1.5] text-slate-600">
               Founded by Anil Ambekar, Omkar Electricals is a government-licensed electrical contracting company serving clients across Maharashtra. Our experienced workforce delivers residential, commercial, industrial, institutional and government electrical projects with care and consistency.
               <strong className="text-slate-900"> We put our clients first and provide dependable advice at every stage.</strong>
             </p>

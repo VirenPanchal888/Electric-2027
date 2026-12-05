@@ -62,7 +62,7 @@ export default function Home() {
                 <img src={service.image} alt="" className="aspect-[1.28] w-full object-cover" />
                 <div className="p-6">
                   <h3 className={`text-xl !font-medium leading-7 text-slate-950 ${service.title === 'Inspection & Compliance' ? 'text-left' : ''}`}>{service.title}</h3>
-                  <p className={`mt-4 text-base leading-[1.5] text-slate-600 ${service.title === 'Inspection & Compliance' ? 'text-left' : ''}`}>{service.description}</p>
+                  <p className={`mt-4 text-[15px] leading-[1.5] text-slate-600 md:text-base ${service.title === 'Inspection & Compliance' ? 'text-left' : ''}`}>{service.description}</p>
                 </div>
               </article>
             ))}
